@@ -8,8 +8,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Karlı Köyü Ligi">
 <title>Karlı Köyü Voleybol Ligi</title>
-<link rel="manifest" id="manifestLink">
-<link rel="apple-touch-icon" id="appleIconLink">
 <style>
 :root{
   --bg:#141110;
@@ -57,20 +55,20 @@ body.in-app{padding-bottom:calc(82px + var(--safe-bottom))}
   background:radial-gradient(circle,rgba(200,75,49,.26),rgba(230,161,69,.08) 50%,transparent 72%);
   pointer-events:none;
 }
-.welcome-box{width:100%;max-width:420px;position:relative;z-index:2}
-.hero-emblem{text-align:center;margin-bottom:22px}
+.welcome-box{width:100%;max-width:430px;position:relative;z-index:2}
+.hero-emblem{text-align:center;margin-bottom:20px}
 .ball-3d{
-  width:76px;height:76px;margin:0 auto 14px;border-radius:24px;
+  width:74px;height:74px;margin:0 auto 12px;border-radius:24px;
   background:linear-gradient(145deg,#33221d,#1a1311);
   border:1px solid rgba(230,161,69,.38);
   display:flex;align-items:center;justify-content:center;
-  font-size:38px;
+  font-size:36px;
   box-shadow:0 14px 26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15);
   transform:rotate(-4deg);
 }
 .hero-brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}
-.hero-title{font-size:27px;line-height:1.12;font-weight:900;margin:6px 0 6px;letter-spacing:-.01em}
-.hero-sub{color:var(--muted);font-size:13.5px}
+.hero-title{font-size:26px;line-height:1.12;font-weight:900;margin:6px 0 6px;letter-spacing:-.01em}
+.hero-sub{color:var(--muted);font-size:13px}
 
 .auth-card{
   background:linear-gradient(180deg,var(--card) 0%,var(--bg-elev) 100%);
@@ -78,11 +76,11 @@ body.in-app{padding-bottom:calc(82px + var(--safe-bottom))}
   box-shadow:0 20px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.09);
 }
 .auth-switch{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;
   background:#14100f;padding:5px;border-radius:14px;border:1px solid var(--line);margin-bottom:16px;
 }
 .auth-switch button{
-  border:0;border-radius:10px;padding:11px;font-weight:800;font-size:14px;
+  border:0;border-radius:10px;padding:10px 6px;font-weight:800;font-size:12.5px;
   background:transparent;color:var(--muted);cursor:pointer;transition:.15s;
 }
 .auth-switch button.active{
@@ -99,23 +97,23 @@ body.in-app{padding-bottom:calc(82px + var(--safe-bottom))}
 header{
   background:linear-gradient(145deg,#2c1915 0%,#191413 65%,#2b2017 100%);
   border-bottom:1px solid var(--line);
-  padding:15px 16px 13px;
+  padding:14px 16px 12px;
   position:sticky;top:0;z-index:25;
   backdrop-filter:blur(10px);
 }
 .wrap{max-width:780px;margin:auto}
 .brand{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:800}
-h1{font-size:19px;line-height:1.15;margin:3px 0 0;letter-spacing:-.01em}
+h1{font-size:18.5px;line-height:1.15;margin:3px 0 0;letter-spacing:-.01em}
 
 nav.bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:30;
-  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  display:flex;gap:4px;
   background:rgba(22,18,17,.96);backdrop-filter:blur(14px);
   border-top:1px solid var(--line);
-  padding:6px 6px calc(6px + var(--safe-bottom));
+  padding:6px 8px calc(6px + var(--safe-bottom));
 }
 nav.bottom-nav button{
-  border:0;background:transparent;color:var(--muted);
+  flex:1;border:0;background:transparent;color:var(--muted);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   padding:6px 2px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;
 }
@@ -200,33 +198,62 @@ button.danger{
 }
 .voter-pill.done{background:rgba(62,163,107,.16);color:#8ce8b5;border-color:rgba(62,163,107,.35)}
 
-/* 3D VOLEYBOL SAHASI */
-.court-scene{perspective:900px;margin:8px 0 4px}
+/* 3D VOLEYBOL SAHASI VE SÜRÜKLE-BIRAK MEVKİ SLOTLARI */
+.court-scene{perspective:950px;margin:8px 0 4px}
 .court-3d{
   background:linear-gradient(180deg,var(--court) 0%,var(--court-in) 50%,var(--court) 100%);
-  border:3px solid #f7efe6;border-radius:14px;padding:12px 10px;
-  transform:rotateX(10deg);transform-style:preserve-3d;
+  border:3px solid #f7efe6;border-radius:14px;padding:11px 9px;
+  transform:rotateX(8deg);transform-style:preserve-3d;
   box-shadow:0 16px 0 #6e311d, 0 24px 32px rgba(0,0,0,.6);
 }
 .court-half{
   background:rgba(20,14,12,.22);border:2px solid rgba(255,248,240,.75);
-  border-radius:8px;padding:9px;
+  border-radius:8px;padding:8px;
 }
 .court-team-head{
   display:flex;justify-content:space-between;align-items:center;
-  font-weight:900;font-size:12.5px;text-transform:uppercase;color:#fff;margin-bottom:8px;
+  font-weight:900;font-size:12.5px;text-transform:uppercase;color:#fff;margin-bottom:7px;
 }
-.court-players{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.court-grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.court-slot{
+  min-height:60px;
+  border-radius:10px;
+  border:1.5px dashed rgba(255,248,240,.35);
+  background:rgba(15,10,9,.28);
+  padding:4px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  position:relative;
+  transition:.15s border-color,.15s background,.15s transform;
+}
+.court-slot.drag-over{
+  border:2px solid var(--gold);
+  background:rgba(230,161,69,.28);
+  transform:scale(1.03);
+}
+.slot-role-label{
+  font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  color:rgba(255,248,240,.78);margin-bottom:3px;text-align:center;line-height:1.1;
+}
 .player-chip-3d{
+  width:100%;
   background:linear-gradient(180deg,#2b2320,#181311);
-  border:1px solid rgba(255,255,255,.22);border-bottom:3px solid #0d0a09;
-  border-radius:9px;padding:7px 4px;text-align:center;
+  border:1px solid rgba(255,255,255,.24);border-bottom:3px solid #0d0a09;
+  border-radius:8px;padding:6px 4px;text-align:center;
   font-size:11.5px;font-weight:800;color:#fff;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  user-select:none;
 }
-.player-chip-3d small{display:block;color:var(--gold);font-size:10px}
+.player-chip-3d.admin-draggable{
+  cursor:grab;
+  border-color:rgba(230,161,69,.5);
+}
+.player-chip-3d.admin-draggable:active{cursor:grabbing}
+.player-chip-3d.dragging{opacity:.45;transform:scale(.95)}
+.player-chip-3d small{display:block;color:var(--gold);font-size:9.5px;font-weight:700}
+.empty-slot-hint{font-size:10px;color:rgba(255,255,255,.45);font-weight:700}
+
 .court-net{
-  margin:11px -4px;height:13px;
+  margin:10px -4px;height:13px;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 2px,transparent 2px 8px),
              repeating-linear-gradient(0deg,rgba(255,255,255,.85) 0 2px,transparent 2px 7px);
   border-top:3px solid #fff;border-bottom:2px solid var(--gold);
@@ -296,7 +323,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
 </head>
 <body>
 
-<!-- 1. TAM EKRAN KARŞILAMA / GİRİŞ & KAYIT EKRANI -->
+<!-- 1. TAM EKRAN KARŞILAMA / GİRİŞ, KAYIT & YÖNETİCİ GİRİŞ EKRANI -->
 <section id="welcomeScreen" class="welcome-screen">
   <div class="welcome-box">
     <div class="hero-emblem">
@@ -308,11 +335,12 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
 
     <div class="auth-card">
       <div class="auth-switch">
-        <button type="button" class="active" id="tabLoginBtn" onclick="switchAuthMode('login')">Giriş Yap</button>
-        <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')">Hesap Oluştur</button>
+        <button type="button" class="active" id="tabLoginBtn" onclick="switchAuthMode('login')">Oyuncu Girişi</button>
+        <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')">Kayıt Ol</button>
+        <button type="button" id="tabAdminBtn" onclick="switchAuthMode('admin')">Yönetici</button>
       </div>
 
-      <!-- GİRİŞ FORMU -->
+      <!-- OYUNCU GİRİŞ FORMU -->
       <div id="loginForm">
         <div class="field">
           <label>KULLANICI ADI</label>
@@ -322,7 +350,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
           <label>ŞİFRE</label>
           <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Şifren">
         </div>
-        <button class="primary" style="width:100%;margin-top:6px" id="loginSubmitBtn">Uygulamaya Gir</button>
+        <button class="primary" style="width:100%;margin-top:6px" id="loginSubmitBtn">Oyuncu Olarak Gir</button>
       </div>
 
       <!-- KAYIT FORMU -->
@@ -344,6 +372,18 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
           <input id="regPassword2" type="password" autocomplete="new-password" placeholder="Şifreni tekrar yaz">
         </div>
         <button class="gold" style="width:100%;margin-top:6px" id="registerSubmitBtn">Hesap Oluştur ve Gir</button>
+      </div>
+
+      <!-- YÖNETİCİ (ADMIN) GİRİŞ FORMU -->
+      <div id="adminForm" class="hidden">
+        <div class="info-box" style="margin-bottom:10px">
+          Yönetici girişi ile 12'li kadro kurabilir, 3D sahada sürükle-bırak ile smaçör/pasör/libero dizilişini değiştirebilir, maç skoru girebilir ve oyuncu puanlarını düzenleyebilirsin.
+        </div>
+        <div class="field">
+          <label>YÖNETİCİ PIN KODU</label>
+          <input id="adminLoginPinInput" type="password" maxlength="12" placeholder="Yönetici PIN kodunu gir">
+        </div>
+        <button class="gold" style="width:100%;margin-top:6px" id="adminLoginSubmitBtn">Yönetici Panelini Aç</button>
       </div>
     </div>
 
@@ -401,7 +441,10 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       <div class="panel">
         <div class="row between">
           <h2>3D Maç Sahası</h2>
-          <button class="secondary" onclick="openTab('rate')">Puan Ver →</button>
+          <button class="secondary" id="homeQuickActionBtn" onclick="openTab('rate')">Puan Ver →</button>
+        </div>
+        <div id="courtDragHint" class="muted hidden" style="margin-bottom:8px">
+          🖐️ <strong>Yönetici Modu:</strong> Oyuncuları sürükleyip istediğin mevkiye (Smaçör, Orta, Pasör Çaprazı, Libero, Pasör) veya karşı takıma bırakabilirsin.
         </div>
         <div id="court3dContainer"></div>
       </div>
@@ -412,7 +455,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       </div>
     </section>
 
-    <!-- PUANLAMA & MVP (TEK SEFERLİK & GİZLİ) -->
+    <!-- PUANLAMA & MVP (OYUNCULAR İÇİN TEK SEFERLİK, YÖNETİCİ İÇİN DÜZENLEME) -->
     <section id="rate" class="tab hidden">
       <div class="panel">
         <div class="row between">
@@ -423,6 +466,14 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
         <div id="rateVoteMeter" style="margin-bottom:12px"></div>
         <div class="info-box" id="rateStatusBox" style="margin-bottom:12px"></div>
         <div id="rateLockedBox" class="locked-box hidden"></div>
+
+        <!-- YÖNETİCİ PUAN DÜZENLEME SEÇİCİSİ -->
+        <div id="adminRatePickerBox" class="hidden" style="margin-bottom:12px">
+          <div class="field">
+            <label>YÖNETİCİ: PUANLARI DÜZENLENECEK OYUNCUYU SEÇ</label>
+            <select id="adminEditRaterSelect"></select>
+          </div>
+        </div>
 
         <div id="ratingCards" class="list"></div>
 
@@ -456,7 +507,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       </div>
     </section>
 
-    <!-- KADRO & MAÇ YÖNETİMİ -->
+    <!-- SADECE YÖNETİCİ: KADRO & MAÇ YÖNETİMİ -->
     <section id="manage" class="tab hidden">
       <div class="sub-tabs">
         <button class="secondary active" id="subWeekBtn" onclick="switchManageSub('weekSub')">12'li Kadro</button>
@@ -500,9 +551,10 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
 
         <div class="panel">
           <div class="row between">
-            <h2>Takım Dağılımı</h2>
+            <h2>Takım ve Mevki Ataması</h2>
             <span class="tag" id="assignBalanceTag">1. Takım: 0 · 2. Takım: 0</span>
           </div>
+          <p class="muted">Buradan veya doğrudan 3D Saha üzerinden sürükle-bırak yaparak mevkileri düzenleyebilirsin.</p>
           <div id="assignments" class="list muted">Önce kadrodan oyuncu seç.</div>
         </div>
       </div>
@@ -510,7 +562,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       <div id="matchSub" class="hidden">
         <div class="panel">
           <h2>Maç &amp; Set Skorları Gir (25-20 vb.)</h2>
-          <p class="muted">Her setin sayı skorunu (ör. 25 - 20) gir; set sonuçları ve takım sayı averajları otomatik hesaplanır.</p>
+          <p class="muted">Her setin sayı skorunu (ör. 25 - 20) gir; set sonuçları otomatik hesaplanır. Beraberlikte (2-2) Tie-Break girmek zorunlu değildir.</p>
           <div class="row">
             <div class="field" style="flex:1">
               <label>HAFTA</label>
@@ -533,7 +585,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
               <div class="set-row"><span class="lbl">2. Set</span><input type="number" min="0" class="set-a" placeholder="22"><span>-</span><input type="number" min="0" class="set-b" placeholder="25"></div>
               <div class="set-row"><span class="lbl">3. Set</span><input type="number" min="0" class="set-a" placeholder="25"><span>-</span><input type="number" min="0" class="set-b" placeholder="18"></div>
               <div class="set-row"><span class="lbl">4. Set</span><input type="number" min="0" class="set-a" placeholder="25"><span>-</span><input type="number" min="0" class="set-b" placeholder="21"></div>
-              <div class="set-row"><span class="lbl">Tie-Break</span><input type="number" min="0" id="tbA" placeholder="15"><span>-</span><input type="number" min="0" id="tbB" placeholder="13"></div>
+              <div class="set-row"><span class="lbl">Tie-Break</span><input type="number" min="0" id="tbA" placeholder="Opsiyonel"><span>-</span><input type="number" min="0" id="tbB" placeholder="Opsiyonel"></div>
             </div>
           </div>
 
@@ -542,7 +594,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
             <div class="field"><label>2. TAKIM KAZANILAN SET (OTO)</label><input id="scoreB" type="number" min="0" max="10" value="0"></div>
           </div>
 
-          <div class="field"><label>NOT (OPSİYONEL)</label><input id="matchNote" placeholder="Örn. 2-2 bitti, tie-break ile alındı"></div>
+          <div class="field"><label>NOT (OPSİYONEL)</label><input id="matchNote" placeholder="Örn. 2-2 berabere bitti"></div>
           <button class="primary" style="width:100%" id="addMatch">Maç ve Set Skorlarını Kaydet</button>
         </div>
 
@@ -553,7 +605,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       </div>
     </section>
 
-    <!-- OYUNCULAR & YÖNETİCİ PIN -->
+    <!-- SADECE YÖNETİCİ: OYUNCULAR & YÖNETİCİ PIN -->
     <section id="players" class="tab hidden">
       <div class="panel">
         <h2>Oyuncu Havuzu <span class="tag gold" id="playerLimit">0</span></h2>
@@ -565,8 +617,8 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       </div>
 
       <div class="panel">
-        <h2>Haftalık Oy Kilidi Sıfırlama (Yönetici)</h2>
-        <p class="muted">Oyuncular haftada 1 kez oy verebilir. Hatalı oy veren birinin o haftaki oyunu sıfırlamak istersen buradan silebilirsin:</p>
+        <h2>Haftalık Oy Kilidi Sıfırlama</h2>
+        <p class="muted">Oyuncular haftada 1 kez oy verebilir. Bir oyuncunun o haftaki oyunu tamamen silmek istersen buradan sıfırlayabilirsin (düzenlemek için Puan Ver sekmesini kullan):</p>
         <div class="row nowrap">
           <select id="resetVotePlayerSelect"></select>
           <button class="danger" id="resetPlayerVoteBtn">Oyunu Sıfırla</button>
@@ -574,11 +626,10 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       </div>
 
       <div class="panel">
-        <h2>Yönetici PIN Koruması</h2>
+        <h2>Yönetici PIN Güncelle</h2>
         <div class="row">
-          <input id="adminPinInput" type="password" maxlength="12" placeholder="Yönetici PIN kodu">
+          <input id="adminPinInput" type="password" maxlength="12" placeholder="Yeni Yönetici PIN kodu">
           <button class="primary" id="savePinBtn">Kaydet</button>
-          <button class="secondary" id="toggleLockBtn">Kilitle / Aç</button>
         </div>
         <div id="pinStatusText" class="muted" style="margin-top:8px"></div>
       </div>
@@ -590,18 +641,28 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
     <button class="active" data-tab="home"><span class="ico">🏐</span><span>3D Saha</span></button>
     <button data-tab="rate"><span class="ico">⭐</span><span>Puan Ver</span></button>
     <button data-tab="stats"><span class="ico">📊</span><span>İstatistik</span></button>
-    <button data-tab="manage"><span class="ico">📋</span><span>Kadro/Maç</span></button>
-    <button data-tab="players"><span class="ico">👥</span><span>Oyuncular</span></button>
+    <button data-tab="manage" class="admin-only"><span class="ico">📋</span><span>Kadro/Maç</span></button>
+    <button data-tab="players" class="admin-only"><span class="ico">👥</span><span>Oyuncular</span></button>
   </nav>
 </div>
 
 <script>
-// BURAYA APPS SCRIPT WEB UYGULAMASI URL'SİNİ YAPIŞTIR:
+// APPS SCRIPT WEB UYGULAMASI URL'Sİ GÖMÜLÜ:
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHjNVXf-Fd3fGO9NxmPs43l2jJi13GG6UYNDdjGoymn2Y7rZ5_DrfoOXjhgjp5copvtg/exec';
 
-const LOCAL_KEY = 'karli_koyu_voleybol_v3';
-const SESSION_KEY = 'karli_koyu_session_v3';
+const LOCAL_KEY = 'karli_koyu_voleybol_v4';
+const SESSION_KEY = 'karli_koyu_session_v4';
 const ADMIN_TABS = new Set(['manage', 'players']);
+
+// 6 GERÇEK VOLEYBOL MEVKİSİ (Üst sıra file önü: 4-3-2, Alt sıra arka hat: 5-6-1)
+const VOLLEY_SLOTS = [
+  { idx: 0, label: '4 · Smaçör' },
+  { idx: 1, label: '3 · Orta' },
+  { idx: 2, label: '2 · Pasör Çaprazı' },
+  { idx: 3, label: '5 · Libero' },
+  { idx: 4, label: '6 · Orta / Defans' },
+  { idx: 5, label: '1 · Pasör' }
+];
 
 function defaultData() {
   return {
@@ -642,9 +703,15 @@ function normalizeData(raw) {
 
 let data = normalizeData(JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null'));
 let sessionUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-let adminUnlocked = true;
 let draftScores = {};
 let draftMvp = '';
+let adminSelectedRater = '';
+let draggedPlayerName = null;
+let touchGhostEl = null;
+
+function isAdminSession() {
+  return Boolean(sessionUser && sessionUser.role === 'admin');
+}
 
 async function sha256(text) {
   const enc = new TextEncoder().encode(text);
@@ -672,11 +739,6 @@ async function apiPost(payload) {
 }
 
 async function syncFromServer() {
-  if (!APPS_SCRIPT_URL) {
-    setSyncBadge('Yerel Mod', 'red');
-    render();
-    return;
-  }
   try {
     setSyncBadge('Eşitleniyor...', 'gold');
     const res = await fetch(`${APPS_SCRIPT_URL}?action=getAll`);
@@ -697,7 +759,6 @@ async function syncFromServer() {
 async function persist() {
   localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
   render();
-  if (!APPS_SCRIPT_URL) return;
   try {
     setSyncBadge('Kaydediliyor', 'gold');
     const json = await apiPost({ action: 'saveState', data });
@@ -722,21 +783,76 @@ function esc(s) {
   }[c]));
 }
 
-function ensureAdmin(label = 'bu işlemi yapmak') {
-  if (!data.adminPin || adminUnlocked) return true;
-  const pin = prompt(`Yönetici PIN kodunu gir (${label} için):`);
-  if (pin === null) return false;
-  if (pin === data.adminPin) {
-    adminUnlocked = true;
-    render();
-    return true;
+// Eski ("a" / "b") ve yeni ("a:0".."a:5" / "b:0".."b:5") atamaları birlikte çözer
+function parseAssign(val) {
+  if (!val) return { team: '', slot: null };
+  const str = String(val);
+  if (str.includes(':')) {
+    const [t, s] = str.split(':');
+    return { team: t, slot: Number(s) };
   }
-  alert('Hatalı PIN kodu.');
-  return false;
+  return { team: str, slot: null };
+}
+
+function buildTeamSlots(w, teamCode) {
+  const slots = [null, null, null, null, null, null];
+  const unslotted = [];
+  (w.selected || []).forEach(name => {
+    const parsed = parseAssign(w.assign?.[name]);
+    if (parsed.team === teamCode) {
+      if (parsed.slot !== null && parsed.slot >= 0 && parsed.slot < 6 && !slots[parsed.slot]) {
+        slots[parsed.slot] = name;
+      } else {
+        unslotted.push(name);
+      }
+    }
+  });
+  unslotted.forEach(name => {
+    const emptyIdx = slots.findIndex(x => x === null);
+    if (emptyIdx !== -1) slots[emptyIdx] = name;
+  });
+  return slots;
+}
+
+function movePlayerToSlot(playerName, targetTeam, targetSlot) {
+  if (!isAdminSession() || !playerName) return;
+  const w = wk();
+  if (!(w.selected || []).includes(playerName)) return;
+
+  // Mevcut slot haritalarını çıkar ki yer değiştirme tam otursun
+  const slotsA = buildTeamSlots(w, 'a');
+  const slotsB = buildTeamSlots(w, 'b');
+
+  let srcTeam = '';
+  let srcSlot = -1;
+  const idxA = slotsA.indexOf(playerName);
+  const idxB = slotsB.indexOf(playerName);
+  if (idxA !== -1) { srcTeam = 'a'; srcSlot = idxA; }
+  else if (idxB !== -1) { srcTeam = 'b'; srcSlot = idxB; }
+
+  const targetArr = targetTeam === 'a' ? slotsA : slotsB;
+  const occupant = targetArr[targetSlot];
+
+  if (srcTeam === targetTeam && srcSlot === targetSlot) return;
+
+  // Kaynak yeri boşalt veya hedefteki oyuncuyla takas et
+  if (srcTeam) {
+    const srcArr = srcTeam === 'a' ? slotsA : slotsB;
+    srcArr[srcSlot] = occupant || null;
+  }
+  targetArr[targetSlot] = playerName;
+
+  // Yeni slot konumlarını w.assign içine yaz
+  slotsA.forEach((nm, idx) => { if (nm) w.assign[nm] = `a:${idx}`; });
+  slotsB.forEach((nm, idx) => { if (nm) w.assign[nm] = `b:${idx}`; });
+
+  persist();
 }
 
 window.openTab = function(tabName) {
-  if (ADMIN_TABS.has(tabName) && !ensureAdmin('yönetici ekranını açmak')) return;
+  if (ADMIN_TABS.has(tabName) && !isAdminSession()) {
+    return alert('Bu alan yalnızca Yönetici hesabına açıktır.');
+  }
   document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
   document.querySelectorAll('.tab').forEach(sec => sec.classList.toggle('hidden', sec.id !== tabName));
   render();
@@ -751,13 +867,33 @@ window.switchManageSub = function(subId) {
   document.getElementById('subMatchBtn').classList.toggle('active', subId === 'matchSub');
 };
 
-// AÇILIŞ EKRANI: GİRİŞ & HESAP OLUŞTURMA
+// AÇILIŞ EKRANI: OYUNCU GİRİŞİ, KAYIT OL & YÖNETİCİ GİRİŞİ
 window.switchAuthMode = function(mode) {
   document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
   document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
+  document.getElementById('adminForm').classList.toggle('hidden', mode !== 'admin');
   document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
   document.getElementById('tabRegisterBtn').classList.toggle('active', mode === 'register');
+  document.getElementById('tabAdminBtn').classList.toggle('active', mode === 'admin');
 };
+
+document.getElementById('adminLoginSubmitBtn').onclick = () => {
+  const enteredPin = document.getElementById('adminLoginPinInput').value.trim();
+  if (data.adminPin && enteredPin !== data.adminPin) {
+    return alert('Yönetici PIN kodu hatalı.');
+  }
+  sessionUser = { role: 'admin', playerName: 'Yönetici', username: 'admin' };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
+  document.getElementById('adminLoginPinInput').value = '';
+  draftScores = {};
+  draftMvp = '';
+  adminSelectedRater = '';
+  render();
+};
+
+document.getElementById('adminLoginPinInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('adminLoginSubmitBtn').click();
+});
 
 document.getElementById('registerSubmitBtn').onclick = async () => {
   const playerName = document.getElementById('regPlayerSelect').value;
@@ -771,35 +907,22 @@ document.getElementById('registerSubmitBtn').onclick = async () => {
   if (pw1 !== pw2) return alert('Şifreler eşleşmiyor.');
 
   const hash = await sha256(username + ':' + pw1);
-
-  if (APPS_SCRIPT_URL) {
-    setSyncBadge('Hesap Oluşturuluyor...', 'gold');
-    try {
-      const res = await apiPost({ action: 'registerPlayer', playerName, username, passwordHash: hash });
-      if (!res.ok) {
-        setSyncBadge('Hata', 'red');
-        return alert(res.error || 'Kayıt başarısız.');
-      }
-      data = normalizeData(res.data);
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-      setSyncBadge('Sheets Canlı', 'gold');
-    } catch {
-      setSyncBadge('Bağlantı Hatası', 'red');
-      return alert('Sunucuya bağlanılamadı.');
+  setSyncBadge('Hesap Oluşturuluyor...', 'gold');
+  try {
+    const res = await apiPost({ action: 'registerPlayer', playerName, username, passwordHash: hash });
+    if (!res.ok) {
+      setSyncBadge('Hata', 'red');
+      return alert(res.error || 'Kayıt başarısız.');
     }
-  } else {
-    if (data.players.some(p => p.username === username && p.name !== playerName)) {
-      return alert('Bu kullanıcı adı alınmış.');
-    }
-    const target = data.players.find(p => p.name === playerName);
-    if (!target) return alert('Oyuncu bulunamadı.');
-    target.username = username;
-    target.passwordHash = hash;
-    target.hasAccount = true;
+    data = normalizeData(res.data);
     localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+    setSyncBadge('Sheets Canlı', 'gold');
+  } catch {
+    setSyncBadge('Bağlantı Hatası', 'red');
+    return alert('Sunucuya bağlanılamadı.');
   }
 
-  sessionUser = { playerName, username };
+  sessionUser = { role: 'player', playerName, username };
   localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
   draftScores = {};
   draftMvp = '';
@@ -812,25 +935,18 @@ document.getElementById('loginSubmitBtn').onclick = async () => {
   if (!username || !pw) return alert('Kullanıcı adı ve şifreni gir.');
 
   const hash = await sha256(username + ':' + pw);
-
-  if (APPS_SCRIPT_URL) {
-    setSyncBadge('Giriş Yapılıyor...', 'gold');
-    try {
-      const res = await apiPost({ action: 'loginPlayer', username, passwordHash: hash });
-      if (!res.ok) {
-        setSyncBadge('Sheets Canlı', 'gold');
-        return alert(res.error || 'Kullanıcı adı veya şifre hatalı.');
-      }
-      sessionUser = { playerName: res.playerName, username: res.username };
+  setSyncBadge('Giriş Yapılıyor...', 'gold');
+  try {
+    const res = await apiPost({ action: 'loginPlayer', username, passwordHash: hash });
+    if (!res.ok) {
       setSyncBadge('Sheets Canlı', 'gold');
-    } catch {
-      setSyncBadge('Bağlantı Hatası', 'red');
-      return alert('Sunucuya bağlanılamadı.');
+      return alert(res.error || 'Kullanıcı adı veya şifre hatalı.');
     }
-  } else {
-    const found = data.players.find(p => p.username === username && p.passwordHash === hash);
-    if (!found) return alert('Kullanıcı adı veya şifre hatalı.');
-    sessionUser = { playerName: found.name, username: found.username };
+    sessionUser = { role: 'player', playerName: res.playerName, username: res.username };
+    setSyncBadge('Sheets Canlı', 'gold');
+  } catch {
+    setSyncBadge('Bağlantı Hatası', 'red');
+    return alert('Sunucuya bağlanılamadı.');
   }
 
   localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
@@ -848,13 +964,14 @@ document.getElementById('logoutBtn').onclick = () => {
   sessionUser = null;
   draftScores = {};
   draftMvp = '';
+  adminSelectedRater = '';
   localStorage.removeItem(SESSION_KEY);
-  render();
+  window.openTab('home');
 };
 
-// OYUNCU HAVUZU İŞLEMLERİ
+// OYUNCU HAVUZU İŞLEMLERİ (SADECE YÖNETİCİ)
 document.getElementById('addPlayer').onclick = () => {
-  if (!ensureAdmin('oyuncu eklemek')) return;
+  if (!isAdminSession()) return;
   const inp = document.getElementById('playerName');
   const name = inp.value.trim();
   if (!name) return;
@@ -865,7 +982,7 @@ document.getElementById('addPlayer').onclick = () => {
 };
 
 window.resetPlayerAccount = function(name) {
-  if (!ensureAdmin('hesap sıfırlamak')) return;
+  if (!isAdminSession()) return;
   if (!confirm(`${name} adlı oyuncunun kullanıcı adı ve şifresi sıfırlansın mı? Yeniden kayıt olabilir.`)) return;
   const p = data.players.find(x => x.name === name);
   if (p) {
@@ -877,7 +994,7 @@ window.resetPlayerAccount = function(name) {
 };
 
 window.removePlayer = function(name) {
-  if (!ensureAdmin('oyuncu silmek')) return;
+  if (!isAdminSession()) return;
   if (!confirm(`${name} oyuncu havuzundan silinsin mi?`)) return;
   data.players = data.players.filter(p => p.name !== name);
   Object.values(data.weeks).forEach(w => {
@@ -888,53 +1005,48 @@ window.removePlayer = function(name) {
 };
 
 document.getElementById('resetPlayerVoteBtn').onclick = async () => {
-  if (!ensureAdmin('oy sıfırlamak')) return;
+  if (!isAdminSession()) return;
   const rater = document.getElementById('resetVotePlayerSelect').value;
   if (!rater) return alert('Oyu sıfırlanacak oyuncuyu seç.');
   if (!confirm(`${data.week}. haftada ${rater} adlı oyuncunun verdiği puan ve MVP oyu silinsin mi?`)) return;
 
-  if (APPS_SCRIPT_URL) {
-    setSyncBadge('Oy Sıfırlanıyor...', 'gold');
-    try {
-      const res = await apiPost({ action: 'resetRaterVote', week: data.week, rater });
-      if (res && res.ok) {
-        data = normalizeData(res.data);
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-        setSyncBadge('Sheets Canlı', 'gold');
-      }
-    } catch {
-      setSyncBadge('Bağlantı Hatası', 'red');
+  setSyncBadge('Oy Sıfırlanıyor...', 'gold');
+  try {
+    const res = await apiPost({ action: 'resetRaterVote', week: data.week, rater });
+    if (res && res.ok) {
+      data = normalizeData(res.data);
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+      setSyncBadge('Sheets Canlı', 'gold');
     }
-  } else if (data.votersByWeek[data.week]) {
-    delete data.votersByWeek[data.week][rater];
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+  } catch {
+    setSyncBadge('Bağlantı Hatası', 'red');
   }
   render();
   alert(`${rater} için ${data.week}. hafta oy kilidi açıldı.`);
 };
 
-// HAFTA & KADRO
+// HAFTA & KADRO (SADECE YÖNETİCİ)
 document.getElementById('prevWeek').onclick = () => {
-  if (!ensureAdmin()) return;
+  if (!isAdminSession()) return;
   data.week = Math.max(1, data.week - 1);
-  draftScores = {}; draftMvp = '';
+  draftScores = {}; draftMvp = ''; adminSelectedRater = '';
   persist();
 };
 document.getElementById('nextWeek').onclick = () => {
-  if (!ensureAdmin()) return;
+  if (!isAdminSession()) return;
   data.week += 1;
-  draftScores = {}; draftMvp = '';
+  draftScores = {}; draftMvp = ''; adminSelectedRater = '';
   persist();
 };
 document.getElementById('weekNo').onchange = e => {
-  if (!ensureAdmin()) return;
+  if (!isAdminSession()) return;
   data.week = Math.max(1, Number(e.target.value) || 1);
-  draftScores = {}; draftMvp = '';
+  draftScores = {}; draftMvp = ''; adminSelectedRater = '';
   persist();
 };
 
 document.getElementById('saveTeams').onclick = () => {
-  if (!ensureAdmin()) return;
+  if (!isAdminSession()) return;
   const w = wk();
   w.a = document.getElementById('teamA').value.trim();
   w.b = document.getElementById('teamB').value.trim();
@@ -942,7 +1054,7 @@ document.getElementById('saveTeams').onclick = () => {
 };
 
 window.togglePick = function(name, checked) {
-  if (!ensureAdmin()) return render();
+  if (!isAdminSession()) return render();
   const w = wk();
   w.selected = (w.selected || []).filter(n => n !== name);
   if (checked) {
@@ -957,30 +1069,43 @@ window.togglePick = function(name, checked) {
   persist();
 };
 
-window.assignTeam = function(name, teamCode) {
-  if (!ensureAdmin()) return render();
+window.assignTeamAndSlot = function(name, val) {
+  if (!isAdminSession()) return render();
   const w = wk();
-  if (!teamCode) delete w.assign[name];
-  else w.assign[name] = teamCode;
-  persist();
+  if (!val) {
+    delete w.assign[name];
+    return persist();
+  }
+  const { team, slot } = parseAssign(val);
+  if (slot !== null) {
+    movePlayerToSlot(name, team, slot);
+  } else {
+    w.assign[name] = team;
+    persist();
+  }
 };
 
 document.getElementById('autoBalanceBtn').onclick = () => {
-  if (!ensureAdmin()) return;
+  if (!isAdminSession()) return;
   const w = wk();
   if ((w.selected || []).length < 2) return alert('Önce kadrodan en az 2 oyuncu seç.');
   const statsMap = computePlayerStatsMap('all');
   const sorted = [...w.selected].sort((a, b) => (statsMap[b]?.power ?? 50) - (statsMap[a]?.power ?? 50));
   w.assign = {};
+  let slotA = 0, slotB = 0;
   sorted.forEach((name, idx) => {
     const mod = idx % 4;
-    w.assign[name] = (mod === 0 || mod === 3) ? 'a' : 'b';
+    if (mod === 0 || mod === 3) {
+      w.assign[name] = `a:${slotA++}`;
+    } else {
+      w.assign[name] = `b:${slotB++}`;
+    }
   });
   persist();
-  alert('Oyuncular güç endeksine göre dengeli takımlara dağıtıldı.');
+  alert('Oyuncular güç endeksine göre dengeli takımlara ve 6 mevkiye yerleştirildi. 3D sahadan sürükleyip mevkileri değiştirebilirsin.');
 };
 
-// MAÇLAR & SET SKORLARI (25-20 vb.)
+// MAÇLAR & SET SKORLARI (BERABERLİK DESTEKLİ)
 function autoCalcSetsFromInputs() {
   const aInputs = document.querySelectorAll('.set-a');
   const bInputs = document.querySelectorAll('.set-b');
@@ -1011,7 +1136,7 @@ document.getElementById('fillWeekTeamsBtn').onclick = () => {
 };
 
 document.getElementById('addMatch').onclick = () => {
-  if (!ensureAdmin()) return;
+  if (!isAdminSession()) return;
   const week = Math.max(1, Number(document.getElementById('matchWeek').value) || 1);
   const a = document.getElementById('matchA').value.trim();
   const b = document.getElementById('matchB').value.trim();
@@ -1035,7 +1160,7 @@ document.getElementById('addMatch').onclick = () => {
   }
 
   if (!a || !b || a === b) return alert('İki farklı takım adı gir.');
-  
+
   data.matches.push({
     id: 'M' + Date.now(),
     week, a, b, sa, sb, tba, tbb, note, setScores,
@@ -1053,38 +1178,97 @@ document.getElementById('addMatch').onclick = () => {
 };
 
 window.delMatch = function(idx) {
-  if (!ensureAdmin()) return;
+  if (!isAdminSession()) return;
   data.matches.splice(idx, 1);
   persist();
 };
 
-// TEK SEFERLİK & GİZLİ PUANLAMA
+// PUANLAMA (OYUNCU: 1 KEZ & GİZLİ | YÖNETİCİ: HERKESİN PUANINI DÜZENLEYEBİLİR)
 function hasUserVotedThisWeek(playerName, weekNo = data.week) {
   return Boolean(data.votersByWeek[weekNo] && data.votersByWeek[weekNo][playerName]);
 }
 
+document.getElementById('adminEditRaterSelect').onchange = async (e) => {
+  adminSelectedRater = e.target.value;
+  draftScores = {};
+  draftMvp = '';
+  if (!adminSelectedRater) return renderRatingSection();
+
+  setSyncBadge('Oylar Yükleniyor...', 'gold');
+  try {
+    const res = await apiPost({ action: 'getRaterRatings', week: data.week, rater: adminSelectedRater });
+    if (res && res.ok && res.vote) {
+      draftScores = res.vote.scores || {};
+      draftMvp = res.vote.mvp || '';
+    }
+    setSyncBadge('Sheets Canlı', 'gold');
+  } catch {
+    setSyncBadge('Bağlantı Hatası', 'red');
+  }
+  renderRatingSection();
+};
+
 window.setScore = function(targetName, val) {
-  if (!sessionUser || sessionUser.playerName === targetName) return;
-  if (hasUserVotedThisWeek(sessionUser.playerName)) return;
+  if (!sessionUser) return;
+  if (isAdminSession()) {
+    if (!adminSelectedRater || adminSelectedRater === targetName) return;
+    draftScores[targetName] = Number(val);
+    return renderRatingSection();
+  }
+  if (sessionUser.playerName === targetName || hasUserVotedThisWeek(sessionUser.playerName)) return;
   draftScores[targetName] = Number(val);
   renderRatingSection();
 };
 
 window.toggleMvp = function(targetName) {
-  if (!sessionUser || sessionUser.playerName === targetName) return;
-  if (hasUserVotedThisWeek(sessionUser.playerName)) return;
+  if (!sessionUser) return;
+  if (isAdminSession()) {
+    if (!adminSelectedRater || adminSelectedRater === targetName) return;
+    draftMvp = (draftMvp === targetName) ? '' : targetName;
+    return renderRatingSection();
+  }
+  if (sessionUser.playerName === targetName || hasUserVotedThisWeek(sessionUser.playerName)) return;
   draftMvp = (draftMvp === targetName) ? '' : targetName;
   renderRatingSection();
 };
 
 document.getElementById('saveRatingsBtn').onclick = async () => {
   if (!sessionUser) return;
+  const roster = wk().selected || [];
+
+  // YÖNETİCİ PUAN DÜZENLEME KAYDI
+  if (isAdminSession()) {
+    if (!adminSelectedRater) return alert('Önce puanları düzenlenecek oyuncuyu seç.');
+    setSyncBadge('Puanlar Güncelleniyor...', 'gold');
+    try {
+      const res = await apiPost({
+        action: 'adminUpdateRatings',
+        week: data.week,
+        rater: adminSelectedRater,
+        scores: draftScores,
+        mvp: draftMvp
+      });
+      if (!res || !res.ok) {
+        setSyncBadge('Hata', 'red');
+        return alert((res && res.error) || 'Güncelleme başarısız.');
+      }
+      data = normalizeData(res.data);
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+      setSyncBadge('Sheets Canlı', 'gold');
+      render();
+      alert(`${adminSelectedRater} adlı oyuncunun ${data.week}. hafta puanları güncellendi!`);
+    } catch {
+      setSyncBadge('Bağlantı Hatası', 'red');
+      alert('Sunucuya bağlanılamadı.');
+    }
+    return;
+  }
+
+  // NORMAL OYUNCU TEK SEFERLİK OY KAYDI
   const rater = sessionUser.playerName;
   if (hasUserVotedThisWeek(rater)) {
     return alert('Bu hafta için oyunu zaten kullandın. Tekrar oy verilemez.');
   }
-
-  const roster = wk().selected || [];
   if (!roster.includes(rater)) return alert('Bu haftanın 12 kişilik kadrosunda yer almıyorsun.');
 
   const others = roster.filter(n => n !== rater);
@@ -1092,51 +1276,34 @@ document.getElementById('saveRatingsBtn').onclick = async () => {
   if (missing.length > 0 && !confirm(`${missing.length} oyuncuya puan vermedin. Kaydedildikten sonra değiştirilemez, onaylıyor musun?`)) return;
   if (missing.length === 0 && !confirm('Puanların ve MVP oyun kaydedildikten sonra değiştirilemez. Onaylıyor musun?')) return;
 
-  if (APPS_SCRIPT_URL) {
-    setSyncBadge('Oy Kaydediliyor...', 'gold');
-    try {
-      const res = await apiPost({
-        action: 'submitRatings',
-        week: data.week,
-        rater,
-        scores: draftScores,
-        mvp: draftMvp
-      });
-      if (!res || !res.ok) {
-        setSyncBadge('Hata', 'red');
-        return alert((res && res.error) || 'Oy kaydedilemedi.');
-      }
-      data = normalizeData(res.data);
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-      setSyncBadge('Sheets Canlı', 'gold');
-    } catch {
-      setSyncBadge('Bağlantı Hatası', 'red');
-      return alert('Sunucuya bağlanılamadı.');
-    }
-  } else {
-    if (!data.votersByWeek[data.week]) data.votersByWeek[data.week] = {};
-    data.votersByWeek[data.week][rater] = true;
-    if (!data.aggRatings[data.week]) data.aggRatings[data.week] = {};
-    Object.entries(draftScores).forEach(([target, sc]) => {
-      if (!data.aggRatings[data.week][target]) data.aggRatings[data.week][target] = { sum: 0, count: 0, mvp: 0 };
-      data.aggRatings[data.week][target].sum += Number(sc);
-      data.aggRatings[data.week][target].count += 1;
+  setSyncBadge('Oy Kaydediliyor...', 'gold');
+  try {
+    const res = await apiPost({
+      action: 'submitRatings',
+      week: data.week,
+      rater,
+      scores: draftScores,
+      mvp: draftMvp
     });
-    if (draftMvp) {
-      if (!data.aggRatings[data.week][draftMvp]) data.aggRatings[data.week][draftMvp] = { sum: 0, count: 0, mvp: 0 };
-      data.aggRatings[data.week][draftMvp].mvp += 1;
+    if (!res || !res.ok) {
+      setSyncBadge('Hata', 'red');
+      return alert((res && res.error) || 'Oy kaydedilemedi.');
     }
+    data = normalizeData(res.data);
     localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+    setSyncBadge('Sheets Canlı', 'gold');
+  } catch {
+    setSyncBadge('Bağlantı Hatası', 'red');
+    return alert('Sunucuya bağlanılamadı.');
   }
 
-  // Oylama gizliliği için taslak oyları bellekten temizle
   draftScores = {};
   draftMvp = '';
   render();
   alert('Oyun başarıyla kaydedildi ve kilitlendi!');
 };
 
-// İSTATİSTİKLER & SAYI AVERAJI
+// İSTATİSTİKLER, BERABERLİK & SAYI AVERAJI
 function getMatchWinner(m) {
   if (m.sa > m.sb) return 'a';
   if (m.sb > m.sa) return 'b';
@@ -1158,7 +1325,6 @@ function computeStandings() {
     A.sw += Number(m.sa); A.sl += Number(m.sb);
     B.sw += Number(m.sb); B.sl += Number(m.sa);
 
-    // Set sayı skorları + Tie-break sayılarını averaja ekle
     if (Array.isArray(m.setScores)) {
       m.setScores.forEach(pair => {
         if (Array.isArray(pair) && pair.length === 2) {
@@ -1181,6 +1347,10 @@ function computeStandings() {
       A.w++; B.l++;
       A.pts += (m.sa === m.sb) ? 2 : 3;
       if (m.sa === m.sb) B.pts += 1;
+    } else if (win === 'b') {
+      B.w++; A.l++;
+      B.pts += (m.sa === m.sb) ? 2 : 3;
+      if (m.sa === m.sb) A.pts += 1;
     } else if (win === 'draw') {
       A.d++; B.d++;
       A.pts += 1;
@@ -1198,7 +1368,7 @@ function computeStandings() {
 function computePlayerStatsMap(scope = 'all') {
   const res = {};
   data.players.forEach(p => {
-    res[p.name] = { name: p.name, sum: 0, votes: 0, avg: null, played: 0, wins: 0, losses: 0, mvp: 0, power: 0 };
+    res[p.name] = { name: p.name, sum: 0, votes: 0, avg: null, played: 0, wins: 0, draws: 0, losses: 0, mvp: 0, power: 0 };
   });
 
   const aggWeeks = scope === 'all' ? Object.values(data.aggRatings || {}) : [data.aggRatings[data.week] || {}];
@@ -1216,11 +1386,13 @@ function computePlayerStatsMap(scope = 'all') {
     const w = data.weeks[m.week];
     if (!w || !w.assign) return;
     const winSide = getMatchWinner(m);
-    if (!winSide) return;
-    Object.entries(w.assign).forEach(([pName, side]) => {
+    Object.entries(w.assign).forEach(([pName, rawSide]) => {
       if (!res[pName]) return;
+      const side = parseAssign(rawSide).team;
+      if (!side) return;
       res[pName].played += 1;
-      if (side === winSide) res[pName].wins += 1;
+      if (winSide === 'draw') res[pName].draws += 1;
+      else if (side === winSide) res[pName].wins += 1;
       else res[pName].losses += 1;
     });
   });
@@ -1228,7 +1400,8 @@ function computePlayerStatsMap(scope = 'all') {
   Object.values(res).forEach(st => {
     st.avg = st.votes > 0 ? (st.sum / st.votes) : null;
     const ratingScore = st.avg !== null ? ((st.avg / 5) * 70) : 35;
-    const winRate = st.played > 0 ? (st.wins / st.played) : 0.5;
+    const effectiveWins = st.wins + (st.draws * 0.5);
+    const winRate = st.played > 0 ? (effectiveWins / st.played) : 0.5;
     const winScore = winRate * 20;
     const mvpScore = Math.min(10, st.mvp * 2.5);
     st.power = Math.round(ratingScore + winScore + mvpScore);
@@ -1261,41 +1434,153 @@ function renderVoteMeterHtml(w) {
   `;
 }
 
+// 3D SAHA & SÜRÜKLE-BIRAK (HEM FARE HEM MOBİL DOKUNMATİK)
 function renderCourt3D(w) {
   const chosen = w.selected || [];
-  const statsMap = computePlayerStatsMap('all');
-  const teamA = chosen.filter(n => w.assign?.[n] === 'a');
-  const teamB = chosen.filter(n => w.assign?.[n] === 'b');
-  const unassigned = chosen.filter(n => !w.assign?.[n]);
-
   if (!chosen.length) {
     return '<div class="muted">Bu hafta için henüz kadro seçilmedi.</div>';
   }
 
-  const renderHalf = (title, list) => `
-    <div class="court-half">
-      <div class="court-team-head">
-        <span>${esc(title)}</span>
-        <span>${list.length}/6</span>
+  const statsMap = computePlayerStatsMap('all');
+  const slotsA = buildTeamSlots(w, 'a');
+  const slotsB = buildTeamSlots(w, 'b');
+  const unassigned = chosen.filter(n => !parseAssign(w.assign?.[n]).team);
+  const adminMode = isAdminSession();
+
+  // Üst yarı saha: 5-6-1 arka hatta, 4-3-2 file önünde; Alt yarı saha: 4-3-2 file önünde, 5-6-1 arka hatta
+  const topOrder = [3, 4, 5, 0, 1, 2];
+  const bottomOrder = [0, 1, 2, 3, 4, 5];
+
+  const renderHalf = (title, teamCode, slots, order) => {
+    const count = slots.filter(Boolean).length;
+    return `
+      <div class="court-half">
+        <div class="court-team-head">
+          <span>${esc(title)}</span>
+          <span>${count}/6</span>
+        </div>
+        <div class="court-grid-6">
+          ${order.map(slotIdx => {
+            const roleInfo = VOLLEY_SLOTS[slotIdx];
+            const pName = slots[slotIdx];
+            return `
+              <div class="court-slot" data-team="${teamCode}" data-slot="${slotIdx}">
+                <div class="slot-role-label">${roleInfo.label}</div>
+                ${pName
+                  ? `<div class="player-chip-3d ${adminMode ? 'admin-draggable' : ''}" ${adminMode ? 'draggable="true"' : ''} data-player="${esc(pName)}">
+                       ${esc(pName)}
+                       <small>Güç ${statsMap[pName]?.power ?? 50}</small>
+                     </div>`
+                  : `<div class="empty-slot-hint">${adminMode ? 'Buraya bırak' : 'Boş'}</div>`}
+              </div>
+            `;
+          }).join('')}
+        </div>
       </div>
-      <div class="court-players">
-        ${list.length
-          ? list.map(n => `<div class="player-chip-3d">${esc(n)}<small>Güç ${statsMap[n]?.power ?? 50}</small></div>`).join('')
-          : '<div class="muted" style="grid-column:1/-1;color:#fff">Oyuncu atanmadı</div>'}
-      </div>
-    </div>
-  `;
+    `;
+  };
 
   return `
     <div class="court-scene">
       <div class="court-3d">
-        ${renderHalf(w.a || '1. Takım', teamA)}
+        ${renderHalf(w.a || '1. Takım', 'a', slotsA, topOrder)}
         <div class="court-net"></div>
-        ${renderHalf(w.b || '2. Takım', teamB)}
+        ${renderHalf(w.b || '2. Takım', 'b', slotsB, bottomOrder)}
       </div>
     </div>
     ${unassigned.length ? `<div class="muted" style="margin-top:12px"><strong>Takımı Bekleyenler:</strong> ${unassigned.map(esc).join(', ')}</div>` : ''}
   `;
+}
+
+function bindCourtDragAndDrop() {
+  if (!isAdminSession()) return;
+  const container = document.getElementById('court3dContainer');
+  if (!container) return;
+
+  // Masaüstü HTML5 Drag & Drop
+  container.querySelectorAll('.player-chip-3d.admin-draggable').forEach(chip => {
+    chip.addEventListener('dragstart', e => {
+      draggedPlayerName = chip.dataset.player;
+      chip.classList.add('dragging');
+      if (e.dataTransfer) e.dataTransfer.setData('text/plain', draggedPlayerName);
+    });
+    chip.addEventListener('dragend', () => {
+      chip.classList.remove('dragging');
+      draggedPlayerName = null;
+      container.querySelectorAll('.court-slot').forEach(s => s.classList.remove('drag-over'));
+    });
+
+    // Mobil Dokunmatik Sürükle-Bırak (Touch Events)
+    chip.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      draggedPlayerName = chip.dataset.player;
+      chip.classList.add('dragging');
+      const t = e.touches[0];
+      touchGhostEl = chip.cloneNode(true);
+      Object.assign(touchGhostEl.style, {
+        position: 'fixed',
+        left: `${t.clientX - 45}px`,
+        top: `${t.clientY - 22}px`,
+        width: '96px',
+        zIndex: '9999',
+        pointerEvents: 'none',
+        opacity: '0.92',
+        boxShadow: '0 10px 24px rgba(0,0,0,.7)'
+      });
+      document.body.appendChild(touchGhostEl);
+    }, { passive: true });
+
+    chip.addEventListener('touchmove', e => {
+      if (!draggedPlayerName || !touchGhostEl) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      touchGhostEl.style.left = `${t.clientX - 45}px`;
+      touchGhostEl.style.top = `${t.clientY - 22}px`;
+
+      container.querySelectorAll('.court-slot').forEach(s => s.classList.remove('drag-over'));
+      const under = document.elementFromPoint(t.clientX, t.clientY);
+      const slotEl = under && under.closest('.court-slot');
+      if (slotEl) slotEl.classList.add('drag-over');
+    }, { passive: false });
+
+    chip.addEventListener('touchend', e => {
+      if (touchGhostEl) {
+        touchGhostEl.remove();
+        touchGhostEl = null;
+      }
+      chip.classList.remove('dragging');
+      container.querySelectorAll('.court-slot').forEach(s => s.classList.remove('drag-over'));
+      if (!draggedPlayerName) return;
+
+      const t = e.changedTouches[0];
+      const under = document.elementFromPoint(t.clientX, t.clientY);
+      const slotEl = under && under.closest('.court-slot');
+      const pName = draggedPlayerName;
+      draggedPlayerName = null;
+      if (slotEl) {
+        movePlayerToSlot(pName, slotEl.dataset.team, Number(slotEl.dataset.slot));
+      }
+    });
+  });
+
+  container.querySelectorAll('.court-slot').forEach(slotEl => {
+    slotEl.addEventListener('dragover', e => {
+      e.preventDefault();
+      slotEl.classList.add('drag-over');
+    });
+    slotEl.addEventListener('dragleave', () => {
+      slotEl.classList.remove('drag-over');
+    });
+    slotEl.addEventListener('drop', e => {
+      e.preventDefault();
+      slotEl.classList.remove('drag-over');
+      const pName = draggedPlayerName || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+      draggedPlayerName = null;
+      if (pName) {
+        movePlayerToSlot(pName, slotEl.dataset.team, Number(slotEl.dataset.slot));
+      }
+    });
+  });
 }
 
 function renderRatingSection() {
@@ -1305,12 +1590,61 @@ function renderRatingSection() {
   document.getElementById('rateWeekLabel').textContent = `${data.week}. Hafta`;
   document.getElementById('rateVoteMeter').innerHTML = renderVoteMeterHtml(w);
 
-  const rater = sessionUser.playerName;
   const statusEl = document.getElementById('rateStatusBox');
   const lockedEl = document.getElementById('rateLockedBox');
+  const adminPicker = document.getElementById('adminRatePickerBox');
   const cardsEl = document.getElementById('ratingCards');
   const saveWrap = document.getElementById('saveRatingsWrap');
+  const saveBtn = document.getElementById('saveRatingsBtn');
 
+  // YÖNETİCİ PUAN DÜZENLEME MODU
+  if (isAdminSession()) {
+    lockedEl.classList.add('hidden');
+    adminPicker.classList.remove('hidden');
+    statusEl.classList.remove('hidden');
+
+    const sel = document.getElementById('adminEditRaterSelect');
+    sel.innerHTML = `<option value="">-- Puanları düzenlenecek oyuncuyu seç --</option>` +
+      roster.map(n => `<option value="${esc(n)}" ${n === adminSelectedRater ? 'selected' : ''}>${esc(n)} ${hasUserVotedThisWeek(n) ? '(Oy verdi)' : '(Henüz oy vermedi)'}</option>`).join('');
+
+    if (!adminSelectedRater) {
+      statusEl.innerHTML = '<strong>Yönetici Modu:</strong> Yukarıdan bir oyuncu seçerek verdiği puanları ve MVP oyunu görüntüleyip düzeltebilirsin.';
+      cardsEl.innerHTML = '';
+      saveWrap.classList.add('hidden');
+      return;
+    }
+
+    const others = roster.filter(n => n !== adminSelectedRater);
+    statusEl.innerHTML = `<strong>${esc(adminSelectedRater)}</strong> adlı oyuncunun ${data.week}. hafta oylarını düzenliyorsun.`;
+    saveBtn.textContent = `${adminSelectedRater} Oylarını Güncelle ve Kaydet`;
+    saveWrap.classList.remove('hidden');
+
+    cardsEl.innerHTML = others.map(name => {
+      const sc = Number(draftScores[name] || 0);
+      const isMvp = draftMvp === name;
+      return `
+        <div class="rate-card">
+          <div class="rate-card-top">
+            <div>
+              <b style="font-size:15.5px">${esc(name)}</b>
+              <div class="muted">${sc ? `Verilen puan: ${sc}/5` : 'Puan verilmemiş'}</div>
+            </div>
+            <button type="button" class="mvp-btn ${isMvp ? 'active' : ''}" onclick="toggleMvp('${esc(name)}')">★ MVP</button>
+          </div>
+          <div class="score-pills">
+            ${[1,2,3,4,5].map(v => `<button type="button" class="score-btn ${sc === v ? 'active' : ''}" onclick="setScore('${esc(name)}',${v})">${v}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+    return;
+  }
+
+  // NORMAL OYUNCU MODU
+  adminPicker.classList.add('hidden');
+  saveBtn.textContent = 'Puanlarımı ve MVP Oyumu Kesinleştir';
+
+  const rater = sessionUser.playerName;
   if (!roster.includes(rater)) {
     statusEl.classList.remove('hidden');
     lockedEl.classList.add('hidden');
@@ -1363,7 +1697,7 @@ function renderRatingSection() {
 function renderStandingsHtml(arr) {
   if (!arr.length) return '<div class="muted">Henüz maç sonucu yok.</div>';
   return `<table>
-    <thead><tr><th>Takım</th><th>O</th><th>G</th><th>M</th><th>Set</th><th>Sayı</th><th>Av.</th><th>P</th></tr></thead><th>B</th>
+    <thead><tr><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>Set</th><th>Sayı</th><th>Av.</th><th>P</th></tr></thead>
     <tbody>
       ${arr.map(([t, s]) => {
         const diff = s.pf - s.pa;
@@ -1372,8 +1706,8 @@ function renderStandingsHtml(arr) {
           <td><b>${esc(t)}</b></td>
           <td>${s.p}</td>
           <td>${s.w}</td>
-          <td>${s.l}</td>
           <td>${s.d}</td>
+          <td>${s.l}</td>
           <td>${s.sw}-${s.sl}</td>
           <td>${s.pf}-${s.pa}</td>
           <td><b>${diffStr}</b></td>
@@ -1405,15 +1739,33 @@ function render() {
   appShell.classList.remove('hidden');
   document.body.classList.add('in-app');
 
+  const adminMode = isAdminSession();
+  document.querySelectorAll('nav.bottom-nav button.admin-only').forEach(btn => {
+    btn.classList.toggle('hidden', !adminMode);
+  });
+  document.getElementById('courtDragHint').classList.toggle('hidden', !adminMode);
+
+  const userBadge = document.getElementById('userBadge');
+  userBadge.textContent = adminMode ? 'Yönetici' : sessionUser.playerName;
+  userBadge.className = adminMode ? 'tag red' : 'tag green';
+
+  const quickBtn = document.getElementById('homeQuickActionBtn');
+  if (adminMode) {
+    quickBtn.textContent = 'Kadro/Maç →';
+    quickBtn.onclick = () => openTab('manage');
+  } else {
+    quickBtn.textContent = 'Puan Ver →';
+    quickBtn.onclick = () => openTab('rate');
+  }
+
   const w = wk();
   const chosen = w.selected || [];
   const votersMap = data.votersByWeek[data.week] || {};
   const votedCount = chosen.filter(n => votersMap[n]).length;
 
-  document.getElementById('userBadge').textContent = sessionUser.playerName;
   document.getElementById('pinStatusText').textContent = data.adminPin
-    ? `PIN aktif (${adminUnlocked ? 'Açık' : 'Kilitli'}).`
-    : 'PIN tanımlanmadı.';
+    ? 'Yönetici PIN aktif (Mevcut PIN korunuyor).'
+    : 'Henüz Yönetici PIN belirlenmedi.';
 
   document.getElementById('playerLimit').textContent = data.players.length;
   document.getElementById('selectedCount').textContent = `${chosen.length}/12`;
@@ -1429,6 +1781,7 @@ function render() {
 
   document.getElementById('homeVoteMeter').innerHTML = renderVoteMeterHtml(w);
   document.getElementById('court3dContainer').innerHTML = renderCourt3D(w);
+  bindCourtDragAndDrop();
 
   const stHtml = renderStandingsHtml(computeStandings());
   document.getElementById('standings').innerHTML = stHtml;
@@ -1449,7 +1802,7 @@ function render() {
               <td><b>${esc(p.name)}</b></td>
               <td style="min-width:74px"><b>${p.power}</b><div class="power-bar"><div class="power-fill" style="width:${p.power}%"></div></div></td>
               <td>${p.avg !== null ? `<b>${p.avg.toFixed(2)}</b>` : '-'}</td>
-              <td>${p.wins}G-${p.losses}M</td>
+              <td>${p.wins}G-${p.draws}B-${p.losses}M</td>
               <td>${p.mvp > 0 ? `★${p.mvp}` : '-'}</td>
             </tr>
           `).join('')}
@@ -1457,76 +1810,82 @@ function render() {
       </table>`
     : '<div class="muted">Henüz oyuncu eklenmedi.</div>';
 
-  // Oyuncu Havuzu
-  document.getElementById('playersList').innerHTML = data.players.length
-    ? data.players.map(p => `
-        <div class="item">
-          <div>
-            <b>${esc(p.name)}</b>
-            <div class="muted">${p.hasAccount ? `Hesap aktif (@${esc(p.username)})` : 'Henüz hesap oluşturmadı'}</div>
+  // Yönetici ekranları
+  if (adminMode) {
+    document.getElementById('playersList').innerHTML = data.players.length
+      ? data.players.map(p => `
+          <div class="item">
+            <div>
+              <b>${esc(p.name)}</b>
+              <div class="muted">${p.hasAccount ? `Hesap aktif (@${esc(p.username)})` : 'Henüz hesap oluşturmadı'}</div>
+            </div>
+            <div class="row" style="gap:6px">
+              ${p.hasAccount ? `<button class="secondary" onclick="resetPlayerAccount('${esc(p.name)}')">Şifre Sıfırla</button>` : ''}
+              <button class="danger" onclick="removePlayer('${esc(p.name)}')">Sil</button>
+            </div>
           </div>
-          <div class="row" style="gap:6px">
-            ${p.hasAccount ? `<button class="secondary" onclick="resetPlayerAccount('${esc(p.name)}')">Şifre Sıfırla</button>` : ''}
-            <button class="danger" onclick="removePlayer('${esc(p.name)}')">Sil</button>
-          </div>
-        </div>
-      `).join('')
-    : '<div class="muted">Henüz oyuncu yok.</div>';
+        `).join('')
+      : '<div class="muted">Henüz oyuncu yok.</div>';
 
-  // Yönetici Oy Sıfırlama Dropdown'ı (O hafta oy vermiş olanlar)
-  const votedThisWeek = chosen.filter(n => votersMap[n]);
-  const resetSel = document.getElementById('resetVotePlayerSelect');
-  resetSel.innerHTML = `<option value="">-- ${data.week}. hafta oy kullananı seç --</option>` +
-    votedThisWeek.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    const votedThisWeek = chosen.filter(n => votersMap[n]);
+    const resetSel = document.getElementById('resetVotePlayerSelect');
+    resetSel.innerHTML = `<option value="">-- ${data.week}. hafta oy kullananı seç --</option>` +
+      votedThisWeek.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
 
-  // Haftalık 12 Oyuncu Seçimi
-  document.getElementById('pickList').innerHTML = data.players.length
-    ? data.players.map(p => {
-        const isSel = chosen.includes(p.name);
-        return `<div class="item">
-          <label class="chk">
-            <input type="checkbox" ${isSel ? 'checked' : ''} onchange="togglePick('${esc(p.name)}',this.checked)">
-            <span>${esc(p.name)}</span>
-          </label>
-          ${isSel ? '<span class="tag gold">Kadroda</span>' : ''}
-        </div>`;
-      }).join('')
-    : '<div class="muted">Önce Oyuncular sekmesinden oyuncu ekle.</div>';
+    document.getElementById('pickList').innerHTML = data.players.length
+      ? data.players.map(p => {
+          const isSel = chosen.includes(p.name);
+          return `<div class="item">
+            <label class="chk">
+              <input type="checkbox" ${isSel ? 'checked' : ''} onchange="togglePick('${esc(p.name)}',this.checked)">
+              <span>${esc(p.name)}</span>
+            </label>
+            ${isSel ? '<span class="tag gold">Kadroda</span>' : ''}
+          </div>`;
+        }).join('')
+      : '<div class="muted">Önce Oyuncular sekmesinden oyuncu ekle.</div>';
 
-  // Takım Atamaları
-  const cA = chosen.filter(n => w.assign?.[n] === 'a').length;
-  const cB = chosen.filter(n => w.assign?.[n] === 'b').length;
-  document.getElementById('assignBalanceTag').textContent = `${w.a || '1. Takım'}: ${cA} · ${w.b || '2. Takım'}: ${cB}`;
+    const cA = chosen.filter(n => parseAssign(w.assign?.[n]).team === 'a').length;
+    const cB = chosen.filter(n => parseAssign(w.assign?.[n]).team === 'b').length;
+    document.getElementById('assignBalanceTag').textContent = `${w.a || '1. Takım'}: ${cA} · ${w.b || '2. Takım'}: ${cB}`;
 
-  document.getElementById('assignments').innerHTML = chosen.length
-    ? chosen.map(n => `
-        <div class="item">
-          <b>${esc(n)}</b>
-          <select style="max-width:170px" onchange="assignTeam('${esc(n)}',this.value)">
-            <option value="">Takım seç</option>
-            <option value="a" ${w.assign?.[n] === 'a' ? 'selected' : ''}>${esc(w.a || '1. Takım')}</option>
-            <option value="b" ${w.assign?.[n] === 'b' ? 'selected' : ''}>${esc(w.b || '2. Takım')}</option>
-          </select>
-        </div>
-      `).join('')
-    : '<div class="muted">Önce kadrodan oyuncu seç.</div>';
+    document.getElementById('assignments').innerHTML = chosen.length
+      ? chosen.map(n => {
+          const parsed = parseAssign(w.assign?.[n]);
+          const curVal = parsed.team ? (parsed.slot !== null ? `${parsed.team}:${parsed.slot}` : parsed.team) : '';
+          return `
+            <div class="item">
+              <b>${esc(n)}</b>
+              <select style="max-width:210px" onchange="assignTeamAndSlot('${esc(n)}',this.value)">
+                <option value="">Takım &amp; Mevki seç</option>
+                <optgroup label="${esc(w.a || '1. Takım')}">
+                  ${VOLLEY_SLOTS.map(s => `<option value="a:${s.idx}" ${curVal === `a:${s.idx}` ? 'selected' : ''}>${esc(w.a || '1. Takım')} · ${s.label}</option>`).join('')}
+                </optgroup>
+                <optgroup label="${esc(w.b || '2. Takım')}">
+                  ${VOLLEY_SLOTS.map(s => `<option value="b:${s.idx}" ${curVal === `b:${s.idx}` ? 'selected' : ''}>${esc(w.b || '2. Takım')} · ${s.label}</option>`).join('')}
+                </optgroup>
+              </select>
+            </div>
+          `;
+        }).join('')
+      : '<div class="muted">Önce kadrodan oyuncu seç.</div>';
 
-  // Maç Geçmişi (Set skorları detaylı)
-  document.getElementById('matchList').innerHTML = data.matches.length
-    ? data.matches.slice().reverse().map((m, idx) => {
-        const setsDetail = Array.isArray(m.setScores) && m.setScores.length
-          ? m.setScores.map(p => `${p[0]}-${p[1]}`).join(', ')
-          : '';
-        const tbStr = (m.tba !== '' && m.tbb !== '') ? ` | TB: ${m.tba}-${m.tbb}` : '';
-        return `<div class="item">
-          <div>
-            <b>${esc(m.a)} ${m.sa} - ${m.sb} ${esc(m.b)}</b>
-            <div class="muted">${m.week}. Hafta ${setsDetail ? '· Setler: ' + setsDetail : ''}${tbStr} ${m.note ? '· ' + esc(m.note) : ''}</div>
-          </div>
-          <button class="danger" onclick="delMatch(${data.matches.length - 1 - idx})">Sil</button>
-        </div>`;
-      }).join('')
-    : '<div class="muted">Henüz maç yok.</div>';
+    document.getElementById('matchList').innerHTML = data.matches.length
+      ? data.matches.slice().reverse().map((m, idx) => {
+          const setsDetail = Array.isArray(m.setScores) && m.setScores.length
+            ? m.setScores.map(p => `${p[0]}-${p[1]}`).join(', ')
+            : '';
+          const tbStr = (m.tba !== '' && m.tbb !== '') ? ` | TB: ${m.tba}-${m.tbb}` : '';
+          return `<div class="item">
+            <div>
+              <b>${esc(m.a)} ${m.sa} - ${m.sb} ${esc(m.b)}</b>
+              <div class="muted">${m.week}. Hafta ${setsDetail ? '· Setler: ' + setsDetail : ''}${tbStr} ${m.note ? '· ' + esc(m.note) : ''}</div>
+            </div>
+            <button class="danger" onclick="delMatch(${data.matches.length - 1 - idx})">Sil</button>
+          </div>`;
+        }).join('')
+      : '<div class="muted">Henüz maç yok.</div>';
+  }
 
   renderRatingSection();
 }
@@ -1534,16 +1893,13 @@ function render() {
 document.getElementById('statsScope').onchange = render;
 
 document.getElementById('savePinBtn').onclick = () => {
-  data.adminPin = document.getElementById('adminPinInput').value.trim();
-  adminUnlocked = true;
+  if (!isAdminSession()) return;
+  const newPin = document.getElementById('adminPinInput').value.trim();
+  if (!newPin) return alert('Yeni PIN boş olamaz.');
+  data.adminPin = newPin;
   document.getElementById('adminPinInput').value = '';
   persist();
-  alert(data.adminPin ? 'Yönetici PIN kaydedildi.' : 'PIN kaldırıldı.');
-};
-document.getElementById('toggleLockBtn').onclick = () => {
-  if (!data.adminPin) return alert('Önce PIN belirle.');
-  if (adminUnlocked) { adminUnlocked = false; window.openTab('home'); }
-  else ensureAdmin('kilidi açmak');
+  alert('Yönetici PIN kodu güncellendi.');
 };
 
 syncFromServer();
