@@ -155,6 +155,11 @@ button.gold{
   background:linear-gradient(180deg,#f2b45a,#cf872c);
   box-shadow:0 4px 0 #8a5514, 0 8px 16px rgba(0,0,0,.35);
 }
+button.green-btn{
+  border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer;color:#0e2116;
+  background:linear-gradient(180deg,#59cf8d,#369660);
+  box-shadow:0 4px 0 #1f633d, 0 8px 16px rgba(0,0,0,.38);
+}
 button.secondary{
   border:1px solid var(--line);background:var(--card-2);color:var(--ink);
   border-radius:11px;padding:10px 13px;font-weight:700;font-size:13.5px;cursor:pointer;
@@ -198,12 +203,12 @@ button.danger{
 }
 .voter-pill.done{background:rgba(62,163,107,.16);color:#8ce8b5;border-color:rgba(62,163,107,.35)}
 
-/* 3D VOLEYBOL SAHASI VE SÜRÜKLE-BIRAK MEVKİ SLOTLARI */
+/* 3D VOLEYBOL SAHASI VE TAP-TO-SWAP MEVKİ SLOTLARI */
 .court-scene{perspective:950px;margin:8px 0 4px}
 .court-3d{
   background:linear-gradient(180deg,var(--court) 0%,var(--court-in) 50%,var(--court) 100%);
   border:3px solid #f7efe6;border-radius:14px;padding:11px 9px;
-  transform:rotateX(8deg);transform-style:preserve-3d;
+  transform:rotateX(7deg);transform-style:preserve-3d;
   box-shadow:0 16px 0 #6e311d, 0 24px 32px rgba(0,0,0,.6);
 }
 .court-half{
@@ -216,7 +221,7 @@ button.danger{
 }
 .court-grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .court-slot{
-  min-height:60px;
+  min-height:64px;
   border-radius:10px;
   border:1.5px dashed rgba(255,248,240,.35);
   background:rgba(15,10,9,.28);
@@ -225,14 +230,19 @@ button.danger{
   position:relative;
   transition:.15s border-color,.15s background,.15s transform;
 }
-.court-slot.drag-over{
-  border:2px solid var(--gold);
-  background:rgba(230,161,69,.28);
+.court-slot.admin-clickable{cursor:pointer}
+.court-slot.swap-target{
+  border:1.5px dashed rgba(230,161,69,.85);
+  background:rgba(230,161,69,.14);
+}
+.court-slot.selected-slot{
+  border:2px solid #fff;
+  background:rgba(230,161,69,.32);
   transform:scale(1.03);
 }
 .slot-role-label{
   font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
-  color:rgba(255,248,240,.78);margin-bottom:3px;text-align:center;line-height:1.1;
+  color:rgba(255,248,240,.82);margin-bottom:3px;text-align:center;line-height:1.1;
 }
 .player-chip-3d{
   width:100%;
@@ -243,14 +253,28 @@ button.danger{
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   user-select:none;
 }
-.player-chip-3d.admin-draggable{
-  cursor:grab;
-  border-color:rgba(230,161,69,.5);
+.player-chip-3d.selected-chip{
+  background:linear-gradient(180deg,#f5b95f,#c77c1e);
+  color:#1c1106;
+  border-color:#fff;
+  border-bottom-color:#78460a;
 }
-.player-chip-3d.admin-draggable:active{cursor:grabbing}
-.player-chip-3d.dragging{opacity:.45;transform:scale(.95)}
+.player-chip-3d.selected-chip small{color:#2b1905}
 .player-chip-3d small{display:block;color:var(--gold);font-size:9.5px;font-weight:700}
 .empty-slot-hint{font-size:10px;color:rgba(255,255,255,.45);font-weight:700}
+
+.bench-pool{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;
+}
+.bench-chip{
+  padding:7px 11px;border-radius:10px;font-size:12.5px;font-weight:800;
+  background:var(--card-2);border:1px solid var(--line);color:var(--ink);
+  cursor:pointer;user-select:none;
+}
+.bench-chip.selected-chip{
+  background:linear-gradient(180deg,#f5b95f,#c77c1e);
+  color:#1c1106;border-color:#fff;
+}
 
 .court-net{
   margin:10px -4px;height:13px;
@@ -377,7 +401,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       <!-- YÖNETİCİ (ADMIN) GİRİŞ FORMU -->
       <div id="adminForm" class="hidden">
         <div class="info-box" style="margin-bottom:10px">
-          Yönetici girişi ile 12'li kadro kurabilir, 3D sahada sürükle-bırak ile smaçör/pasör/libero dizilişini değiştirebilir, maç skoru girebilir ve oyuncu puanlarını düzenleyebilirsin.
+          Yönetici girişi ile 12'li kadro kurabilir, 3D sahada dokunarak (Tap-to-Swap) diziliş yapıp kaydedebilir, maç skoru girebilir ve oyuncu puanlarını düzenleyebilirsin.
         </div>
         <div class="field">
           <label>YÖNETİCİ PIN KODU</label>
@@ -443,9 +467,18 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
           <h2>3D Maç Sahası</h2>
           <button class="secondary" id="homeQuickActionBtn" onclick="openTab('rate')">Puan Ver →</button>
         </div>
-        <div id="courtDragHint" class="muted hidden" style="margin-bottom:8px">
-          🖐️ <strong>Yönetici Modu:</strong> Oyuncuları sürükleyip istediğin mevkiye (Smaçör, Orta, Pasör Çaprazı, Libero, Pasör) veya karşı takıma bırakabilirsin.
+
+        <!-- YÖNETİCİ TAP-TO-SWAP BİLGİ & KAYDET ALANI -->
+        <div id="adminCourtControls" class="hidden" style="margin-bottom:10px">
+          <div class="info-box" id="tapSwapGuideText" style="margin-bottom:10px">
+            👆 <strong>Yer Değiştirme (Tap-to-Swap):</strong> Önce bir oyuncuya dokun, sonra yerleştirmek istediğin mevkiye veya başka bir oyuncuya dokun. İşin bitince <strong>Dizilişi Kaydet</strong> butonuna bas.
+          </div>
+          <div class="row">
+            <button type="button" class="green-btn" style="flex:2" id="saveLineupBtn">💾 Dizilişi Kaydet</button>
+            <button type="button" class="secondary" style="flex:1" id="cancelSwapBtn" onclick="clearSwapSelection()">Seçimi İptal Et</button>
+          </div>
         </div>
+
         <div id="court3dContainer"></div>
       </div>
 
@@ -455,7 +488,7 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
       </div>
     </section>
 
-    <!-- PUANLAMA & MVP (OYUNCULAR İÇİN TEK SEFERLİK, YÖNETİCİ İÇİN DÜZENLEME) -->
+    <!-- PUANLAMA & MVP -->
     <section id="rate" class="tab hidden">
       <div class="panel">
         <div class="row between">
@@ -551,10 +584,10 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
 
         <div class="panel">
           <div class="row between">
-            <h2>Takım ve Mevki Ataması</h2>
+            <h2>Takım ve Mevki Listesi</h2>
             <span class="tag" id="assignBalanceTag">1. Takım: 0 · 2. Takım: 0</span>
           </div>
-          <p class="muted">Buradan veya doğrudan 3D Saha üzerinden sürükle-bırak yaparak mevkileri düzenleyebilirsin.</p>
+          <p class="muted">İstersen buradan seçebilir, istersen 3D Saha ekranında dokunarak yer değiştirip kaydedebilirsin.</p>
           <div id="assignments" class="list muted">Önce kadrodan oyuncu seç.</div>
         </div>
       </div>
@@ -647,14 +680,14 @@ th{color:var(--gold);font-size:10.5px;text-transform:uppercase}
 </div>
 
 <script>
-// APPS SCRIPT WEB UYGULAMASI URL'Sİ GÖMÜLÜ:
+// APPS SCRIPT WEB UYGULAMASI URL'Sİ:
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHjNVXf-Fd3fGO9NxmPs43l2jJi13GG6UYNDdjGoymn2Y7rZ5_DrfoOXjhgjp5copvtg/exec';
 
-const LOCAL_KEY = 'karli_koyu_voleybol_v4';
-const SESSION_KEY = 'karli_koyu_session_v4';
+const LOCAL_KEY = 'karli_koyu_voleybol_v5';
+const SESSION_KEY = 'karli_koyu_session_v5';
 const ADMIN_TABS = new Set(['manage', 'players']);
 
-// 6 GERÇEK VOLEYBOL MEVKİSİ (Üst sıra file önü: 4-3-2, Alt sıra arka hat: 5-6-1)
+// 6 GERÇEK VOLEYBOL MEVKİSİ
 const VOLLEY_SLOTS = [
   { idx: 0, label: '4 · Smaçör' },
   { idx: 1, label: '3 · Orta' },
@@ -706,8 +739,10 @@ let sessionUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
 let draftScores = {};
 let draftMvp = '';
 let adminSelectedRater = '';
-let draggedPlayerName = null;
-let touchGhostEl = null;
+
+// Tap-to-Swap Durumu
+let swapSelectedPlayer = null;
+let lineupDirty = false;
 
 function isAdminSession() {
   return Boolean(sessionUser && sessionUser.role === 'admin');
@@ -746,6 +781,8 @@ async function syncFromServer() {
     if (json && json.ok && json.data) {
       data = normalizeData(json.data);
       localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+      swapSelectedPlayer = null;
+      lineupDirty = false;
       setSyncBadge('Sheets Canlı', 'gold');
     } else {
       setSyncBadge('Okuma Hatası', 'red');
@@ -760,10 +797,20 @@ async function persist() {
   localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
   render();
   try {
-    setSyncBadge('Kaydediliyor', 'gold');
+    setSyncBadge('Kaydediliyor...', 'gold');
     const json = await apiPost({ action: 'saveState', data });
-    if (json && json.ok) setSyncBadge('Sheets Canlı', 'gold');
-    else setSyncBadge('Kayıt Hatası', 'red');
+    if (json && json.ok) {
+      // Sunucudan dönen güncel veriyi al ki her iki taraf tam eşit kalsın
+      if (json.data) {
+        data = normalizeData(json.data);
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+      }
+      lineupDirty = false;
+      setSyncBadge('Sheets Canlı', 'gold');
+      render();
+    } else {
+      setSyncBadge('Kayıt Hatası', 'red');
+    }
   } catch {
     setSyncBadge('Bağlantı Hatası', 'red');
   }
@@ -773,7 +820,7 @@ function wk(n = data.week) {
   const num = Math.max(1, Number(n) || 1);
   if (!data.weeks[num]) data.weeks[num] = { a: '', b: '', selected: [], assign: {} };
   if (!Array.isArray(data.weeks[num].selected)) data.weeks[num].selected = [];
-  if (!data.weeks[num].assign) data.weeks[num].assign = {};
+  if (!data.weeks[num].assign || typeof data.weeks[num].assign !== 'object') data.weeks[num].assign = {};
   return data.weeks[num];
 }
 
@@ -783,13 +830,13 @@ function esc(s) {
   }[c]));
 }
 
-// Eski ("a" / "b") ve yeni ("a:0".."a:5" / "b:0".."b:5") atamaları birlikte çözer
 function parseAssign(val) {
   if (!val) return { team: '', slot: null };
   const str = String(val);
   if (str.includes(':')) {
     const [t, s] = str.split(':');
-    return { team: t, slot: Number(s) };
+    const num = Number(s);
+    return { team: t, slot: Number.isInteger(num) ? num : null };
   }
   return { team: str, slot: null };
 }
@@ -814,40 +861,84 @@ function buildTeamSlots(w, teamCode) {
   return slots;
 }
 
-function movePlayerToSlot(playerName, targetTeam, targetSlot) {
-  if (!isAdminSession() || !playerName) return;
-  const w = wk();
-  if (!(w.selected || []).includes(playerName)) return;
+// TAP-TO-SWAP (DOKUNARAK YER DEĞİŞTİRME) İŞLEMLERİ
+window.clearSwapSelection = function() {
+  swapSelectedPlayer = null;
+  render();
+};
 
-  // Mevcut slot haritalarını çıkar ki yer değiştirme tam otursun
+window.handleBenchChipTap = function(playerName) {
+  if (!isAdminSession() || !playerName) return;
+  if (swapSelectedPlayer === playerName) {
+    swapSelectedPlayer = null;
+  } else {
+    swapSelectedPlayer = playerName;
+  }
+  render();
+};
+
+window.handleCourtSlotTap = function(targetTeam, targetSlot) {
+  if (!isAdminSession()) return;
+  const w = wk();
   const slotsA = buildTeamSlots(w, 'a');
   const slotsB = buildTeamSlots(w, 'b');
+  const targetArr = targetTeam === 'a' ? slotsA : slotsB;
+  const clickedPlayer = targetArr[targetSlot];
 
+  // Henüz kimse seçili değilse, tıklanan oyuncuyu seç
+  if (!swapSelectedPlayer) {
+    if (clickedPlayer) {
+      swapSelectedPlayer = clickedPlayer;
+      render();
+    }
+    return;
+  }
+
+  // Aynı oyuncuya tekrar tıklandıysa seçimi iptal et
+  if (swapSelectedPlayer === clickedPlayer) {
+    swapSelectedPlayer = null;
+    render();
+    return;
+  }
+
+  // Seçili oyuncuyu hedef slota taşı / hedefteki oyuncuyla yer değiştir
+  const movingPlayer = swapSelectedPlayer;
   let srcTeam = '';
   let srcSlot = -1;
-  const idxA = slotsA.indexOf(playerName);
-  const idxB = slotsB.indexOf(playerName);
+  const idxA = slotsA.indexOf(movingPlayer);
+  const idxB = slotsB.indexOf(movingPlayer);
   if (idxA !== -1) { srcTeam = 'a'; srcSlot = idxA; }
   else if (idxB !== -1) { srcTeam = 'b'; srcSlot = idxB; }
 
-  const targetArr = targetTeam === 'a' ? slotsA : slotsB;
-  const occupant = targetArr[targetSlot];
-
-  if (srcTeam === targetTeam && srcSlot === targetSlot) return;
-
-  // Kaynak yeri boşalt veya hedefteki oyuncuyla takas et
   if (srcTeam) {
     const srcArr = srcTeam === 'a' ? slotsA : slotsB;
-    srcArr[srcSlot] = occupant || null;
+    srcArr[srcSlot] = clickedPlayer || null;
   }
-  targetArr[targetSlot] = playerName;
+  targetArr[targetSlot] = movingPlayer;
 
-  // Yeni slot konumlarını w.assign içine yaz
-  slotsA.forEach((nm, idx) => { if (nm) w.assign[nm] = `a:${idx}`; });
-  slotsB.forEach((nm, idx) => { if (nm) w.assign[nm] = `b:${idx}`; });
+  const cleanAssign = {};
+  slotsA.forEach((nm, idx) => { if (nm) cleanAssign[nm] = `a:${idx}`; });
+  slotsB.forEach((nm, idx) => { if (nm) cleanAssign[nm] = `b:${idx}`; });
+  w.assign = cleanAssign;
 
-  persist();
-}
+  swapSelectedPlayer = null;
+  lineupDirty = true;
+  render();
+};
+
+document.getElementById('saveLineupBtn').onclick = async () => {
+  if (!isAdminSession()) return;
+  const w = wk();
+  const slotsA = buildTeamSlots(w, 'a');
+  const slotsB = buildTeamSlots(w, 'b');
+  const cleanAssign = {};
+  slotsA.forEach((nm, idx) => { if (nm) cleanAssign[nm] = `a:${idx}`; });
+  slotsB.forEach((nm, idx) => { if (nm) cleanAssign[nm] = `b:${idx}`; });
+  w.assign = cleanAssign;
+  swapSelectedPlayer = null;
+  await persist();
+  alert('3D saha dizilişi kalıcı olarak kaydedildi!');
+};
 
 window.openTab = function(tabName) {
   if (ADMIN_TABS.has(tabName) && !isAdminSession()) {
@@ -888,6 +979,8 @@ document.getElementById('adminLoginSubmitBtn').onclick = () => {
   draftScores = {};
   draftMvp = '';
   adminSelectedRater = '';
+  swapSelectedPlayer = null;
+  lineupDirty = false;
   render();
 };
 
@@ -965,6 +1058,8 @@ document.getElementById('logoutBtn').onclick = () => {
   draftScores = {};
   draftMvp = '';
   adminSelectedRater = '';
+  swapSelectedPlayer = null;
+  lineupDirty = false;
   localStorage.removeItem(SESSION_KEY);
   window.openTab('home');
 };
@@ -1029,19 +1124,19 @@ document.getElementById('resetPlayerVoteBtn').onclick = async () => {
 document.getElementById('prevWeek').onclick = () => {
   if (!isAdminSession()) return;
   data.week = Math.max(1, data.week - 1);
-  draftScores = {}; draftMvp = ''; adminSelectedRater = '';
+  draftScores = {}; draftMvp = ''; adminSelectedRater = ''; swapSelectedPlayer = null; lineupDirty = false;
   persist();
 };
 document.getElementById('nextWeek').onclick = () => {
   if (!isAdminSession()) return;
   data.week += 1;
-  draftScores = {}; draftMvp = ''; adminSelectedRater = '';
+  draftScores = {}; draftMvp = ''; adminSelectedRater = ''; swapSelectedPlayer = null; lineupDirty = false;
   persist();
 };
 document.getElementById('weekNo').onchange = e => {
   if (!isAdminSession()) return;
   data.week = Math.max(1, Number(e.target.value) || 1);
-  draftScores = {}; draftMvp = ''; adminSelectedRater = '';
+  draftScores = {}; draftMvp = ''; adminSelectedRater = ''; swapSelectedPlayer = null; lineupDirty = false;
   persist();
 };
 
@@ -1078,11 +1173,25 @@ window.assignTeamAndSlot = function(name, val) {
   }
   const { team, slot } = parseAssign(val);
   if (slot !== null) {
-    movePlayerToSlot(name, team, slot);
+    const slotsA = buildTeamSlots(w, 'a');
+    const slotsB = buildTeamSlots(w, 'b');
+    const targetArr = team === 'a' ? slotsA : slotsB;
+    const occupant = targetArr[slot];
+
+    const idxA = slotsA.indexOf(name);
+    const idxB = slotsB.indexOf(name);
+    if (idxA !== -1) slotsA[idxA] = occupant || null;
+    else if (idxB !== -1) slotsB[idxB] = occupant || null;
+    targetArr[slot] = name;
+
+    const cleanAssign = {};
+    slotsA.forEach((nm, idx) => { if (nm) cleanAssign[nm] = `a:${idx}`; });
+    slotsB.forEach((nm, idx) => { if (nm) cleanAssign[nm] = `b:${idx}`; });
+    w.assign = cleanAssign;
   } else {
     w.assign[name] = team;
-    persist();
   }
+  persist();
 };
 
 document.getElementById('autoBalanceBtn').onclick = () => {
@@ -1091,18 +1200,20 @@ document.getElementById('autoBalanceBtn').onclick = () => {
   if ((w.selected || []).length < 2) return alert('Önce kadrodan en az 2 oyuncu seç.');
   const statsMap = computePlayerStatsMap('all');
   const sorted = [...w.selected].sort((a, b) => (statsMap[b]?.power ?? 50) - (statsMap[a]?.power ?? 50));
-  w.assign = {};
+  const cleanAssign = {};
   let slotA = 0, slotB = 0;
   sorted.forEach((name, idx) => {
     const mod = idx % 4;
     if (mod === 0 || mod === 3) {
-      w.assign[name] = `a:${slotA++}`;
+      cleanAssign[name] = `a:${slotA++}`;
     } else {
-      w.assign[name] = `b:${slotB++}`;
+      cleanAssign[name] = `b:${slotB++}`;
     }
   });
+  w.assign = cleanAssign;
+  swapSelectedPlayer = null;
   persist();
-  alert('Oyuncular güç endeksine göre dengeli takımlara ve 6 mevkiye yerleştirildi. 3D sahadan sürükleyip mevkileri değiştirebilirsin.');
+  alert('Oyuncular güç endeksine göre dengeli takımlara ve 6 mevkiye yerleştirildi. 3D sahada dokunarak yerlerini değiştirip Kaydet butonuna basabilirsin.');
 };
 
 // MAÇLAR & SET SKORLARI (BERABERLİK DESTEKLİ)
@@ -1236,7 +1347,6 @@ document.getElementById('saveRatingsBtn').onclick = async () => {
   if (!sessionUser) return;
   const roster = wk().selected || [];
 
-  // YÖNETİCİ PUAN DÜZENLEME KAYDI
   if (isAdminSession()) {
     if (!adminSelectedRater) return alert('Önce puanları düzenlenecek oyuncuyu seç.');
     setSyncBadge('Puanlar Güncelleniyor...', 'gold');
@@ -1264,7 +1374,6 @@ document.getElementById('saveRatingsBtn').onclick = async () => {
     return;
   }
 
-  // NORMAL OYUNCU TEK SEFERLİK OY KAYDI
   const rater = sessionUser.playerName;
   if (hasUserVotedThisWeek(rater)) {
     return alert('Bu hafta için oyunu zaten kullandın. Tekrar oy verilemez.');
@@ -1434,7 +1543,7 @@ function renderVoteMeterHtml(w) {
   `;
 }
 
-// 3D SAHA & SÜRÜKLE-BIRAK (HEM FARE HEM MOBİL DOKUNMATİK)
+// 3D SAHA & TAP-TO-SWAP GÖRÜNÜMÜ
 function renderCourt3D(w) {
   const chosen = w.selected || [];
   if (!chosen.length) {
@@ -1447,7 +1556,6 @@ function renderCourt3D(w) {
   const unassigned = chosen.filter(n => !parseAssign(w.assign?.[n]).team);
   const adminMode = isAdminSession();
 
-  // Üst yarı saha: 5-6-1 arka hatta, 4-3-2 file önünde; Alt yarı saha: 4-3-2 file önünde, 5-6-1 arka hatta
   const topOrder = [3, 4, 5, 0, 1, 2];
   const bottomOrder = [0, 1, 2, 3, 4, 5];
 
@@ -1463,15 +1571,19 @@ function renderCourt3D(w) {
           ${order.map(slotIdx => {
             const roleInfo = VOLLEY_SLOTS[slotIdx];
             const pName = slots[slotIdx];
+            const isSelected = Boolean(pName && swapSelectedPlayer === pName);
+            const isSwapTarget = Boolean(adminMode && swapSelectedPlayer && !isSelected);
+            const clickAttr = adminMode ? `onclick="handleCourtSlotTap('${teamCode}', ${slotIdx})"` : '';
+
             return `
-              <div class="court-slot" data-team="${teamCode}" data-slot="${slotIdx}">
+              <div class="court-slot ${adminMode ? 'admin-clickable' : ''} ${isSelected ? 'selected-slot' : ''} ${isSwapTarget ? 'swap-target' : ''}" ${clickAttr}>
                 <div class="slot-role-label">${roleInfo.label}</div>
                 ${pName
-                  ? `<div class="player-chip-3d ${adminMode ? 'admin-draggable' : ''}" ${adminMode ? 'draggable="true"' : ''} data-player="${esc(pName)}">
+                  ? `<div class="player-chip-3d ${isSelected ? 'selected-chip' : ''}">
                        ${esc(pName)}
                        <small>Güç ${statsMap[pName]?.power ?? 50}</small>
                      </div>`
-                  : `<div class="empty-slot-hint">${adminMode ? 'Buraya bırak' : 'Boş'}</div>`}
+                  : `<div class="empty-slot-hint">${isSwapTarget ? 'Buraya Koy' : (adminMode ? 'Boş' : '-')}</div>`}
               </div>
             `;
           }).join('')}
@@ -1488,99 +1600,19 @@ function renderCourt3D(w) {
         ${renderHalf(w.b || '2. Takım', 'b', slotsB, bottomOrder)}
       </div>
     </div>
-    ${unassigned.length ? `<div class="muted" style="margin-top:12px"><strong>Takımı Bekleyenler:</strong> ${unassigned.map(esc).join(', ')}</div>` : ''}
+    ${unassigned.length ? `
+      <div style="margin-top:12px">
+        <div class="muted"><strong>Takımı Bekleyenler (Dokun ve sahadaki bir mevkiye yerleştir):</strong></div>
+        <div class="bench-pool">
+          ${unassigned.map(n => `
+            <div class="bench-chip ${swapSelectedPlayer === n ? 'selected-chip' : ''}" ${adminMode ? `onclick="handleBenchChipTap('${esc(n)}')"` : ''}>
+              ${esc(n)}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
   `;
-}
-
-function bindCourtDragAndDrop() {
-  if (!isAdminSession()) return;
-  const container = document.getElementById('court3dContainer');
-  if (!container) return;
-
-  // Masaüstü HTML5 Drag & Drop
-  container.querySelectorAll('.player-chip-3d.admin-draggable').forEach(chip => {
-    chip.addEventListener('dragstart', e => {
-      draggedPlayerName = chip.dataset.player;
-      chip.classList.add('dragging');
-      if (e.dataTransfer) e.dataTransfer.setData('text/plain', draggedPlayerName);
-    });
-    chip.addEventListener('dragend', () => {
-      chip.classList.remove('dragging');
-      draggedPlayerName = null;
-      container.querySelectorAll('.court-slot').forEach(s => s.classList.remove('drag-over'));
-    });
-
-    // Mobil Dokunmatik Sürükle-Bırak (Touch Events)
-    chip.addEventListener('touchstart', e => {
-      if (e.touches.length !== 1) return;
-      draggedPlayerName = chip.dataset.player;
-      chip.classList.add('dragging');
-      const t = e.touches[0];
-      touchGhostEl = chip.cloneNode(true);
-      Object.assign(touchGhostEl.style, {
-        position: 'fixed',
-        left: `${t.clientX - 45}px`,
-        top: `${t.clientY - 22}px`,
-        width: '96px',
-        zIndex: '9999',
-        pointerEvents: 'none',
-        opacity: '0.92',
-        boxShadow: '0 10px 24px rgba(0,0,0,.7)'
-      });
-      document.body.appendChild(touchGhostEl);
-    }, { passive: true });
-
-    chip.addEventListener('touchmove', e => {
-      if (!draggedPlayerName || !touchGhostEl) return;
-      e.preventDefault();
-      const t = e.touches[0];
-      touchGhostEl.style.left = `${t.clientX - 45}px`;
-      touchGhostEl.style.top = `${t.clientY - 22}px`;
-
-      container.querySelectorAll('.court-slot').forEach(s => s.classList.remove('drag-over'));
-      const under = document.elementFromPoint(t.clientX, t.clientY);
-      const slotEl = under && under.closest('.court-slot');
-      if (slotEl) slotEl.classList.add('drag-over');
-    }, { passive: false });
-
-    chip.addEventListener('touchend', e => {
-      if (touchGhostEl) {
-        touchGhostEl.remove();
-        touchGhostEl = null;
-      }
-      chip.classList.remove('dragging');
-      container.querySelectorAll('.court-slot').forEach(s => s.classList.remove('drag-over'));
-      if (!draggedPlayerName) return;
-
-      const t = e.changedTouches[0];
-      const under = document.elementFromPoint(t.clientX, t.clientY);
-      const slotEl = under && under.closest('.court-slot');
-      const pName = draggedPlayerName;
-      draggedPlayerName = null;
-      if (slotEl) {
-        movePlayerToSlot(pName, slotEl.dataset.team, Number(slotEl.dataset.slot));
-      }
-    });
-  });
-
-  container.querySelectorAll('.court-slot').forEach(slotEl => {
-    slotEl.addEventListener('dragover', e => {
-      e.preventDefault();
-      slotEl.classList.add('drag-over');
-    });
-    slotEl.addEventListener('dragleave', () => {
-      slotEl.classList.remove('drag-over');
-    });
-    slotEl.addEventListener('drop', e => {
-      e.preventDefault();
-      slotEl.classList.remove('drag-over');
-      const pName = draggedPlayerName || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
-      draggedPlayerName = null;
-      if (pName) {
-        movePlayerToSlot(pName, slotEl.dataset.team, Number(slotEl.dataset.slot));
-      }
-    });
-  });
 }
 
 function renderRatingSection() {
@@ -1597,7 +1629,6 @@ function renderRatingSection() {
   const saveWrap = document.getElementById('saveRatingsWrap');
   const saveBtn = document.getElementById('saveRatingsBtn');
 
-  // YÖNETİCİ PUAN DÜZENLEME MODU
   if (isAdminSession()) {
     lockedEl.classList.add('hidden');
     adminPicker.classList.remove('hidden');
@@ -1640,7 +1671,6 @@ function renderRatingSection() {
     return;
   }
 
-  // NORMAL OYUNCU MODU
   adminPicker.classList.add('hidden');
   saveBtn.textContent = 'Puanlarımı ve MVP Oyumu Kesinleştir';
 
@@ -1743,7 +1773,25 @@ function render() {
   document.querySelectorAll('nav.bottom-nav button.admin-only').forEach(btn => {
     btn.classList.toggle('hidden', !adminMode);
   });
-  document.getElementById('courtDragHint').classList.toggle('hidden', !adminMode);
+
+  const adminCourtControls = document.getElementById('adminCourtControls');
+  adminCourtControls.classList.toggle('hidden', !adminMode);
+
+  if (adminMode) {
+    const guideEl = document.getElementById('tapSwapGuideText');
+    const cancelBtn = document.getElementById('cancelSwapBtn');
+    const saveLineupBtn = document.getElementById('saveLineupBtn');
+
+    if (swapSelectedPlayer) {
+      guideEl.innerHTML = `✨ <strong>${esc(swapSelectedPlayer)}</strong> seçildi. Şimdi yerleştirmek istediğin mevkiye veya yer değiştireceğin oyuncuya dokun!`;
+      cancelBtn.classList.remove('hidden');
+    } else {
+      guideEl.innerHTML = `👆 <strong>Yer Değiştirme (Tap-to-Swap):</strong> Önce bir oyuncuya dokun, sonra yerleştirmek istediğin mevkiye veya başka bir oyuncuya dokun. İşin bitince <strong>Dizilişi Kaydet</strong> butonuna bas.`;
+      cancelBtn.classList.add('hidden');
+    }
+
+    saveLineupBtn.textContent = lineupDirty ? '💾 Dizilişi Kaydet (Değişiklik Var!)' : '💾 Dizilişi Kaydet';
+  }
 
   const userBadge = document.getElementById('userBadge');
   userBadge.textContent = adminMode ? 'Yönetici' : sessionUser.playerName;
@@ -1781,7 +1829,6 @@ function render() {
 
   document.getElementById('homeVoteMeter').innerHTML = renderVoteMeterHtml(w);
   document.getElementById('court3dContainer').innerHTML = renderCourt3D(w);
-  bindCourtDragAndDrop();
 
   const stHtml = renderStandingsHtml(computeStandings());
   document.getElementById('standings').innerHTML = stHtml;
@@ -1810,7 +1857,6 @@ function render() {
       </table>`
     : '<div class="muted">Henüz oyuncu eklenmedi.</div>';
 
-  // Yönetici ekranları
   if (adminMode) {
     document.getElementById('playersList').innerHTML = data.players.length
       ? data.players.map(p => `
